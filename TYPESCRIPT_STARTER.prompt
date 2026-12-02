@@ -1,6 +1,20 @@
 Toolchain
 
-Typescript best practices. 
+AGENTS.md                      # short, always loaded
+CLAUDE.md                      # one line: @AGENTS.md
+docs/prompts/
+  asd-ste100.md                # writing style rules
+  typescript-best-practice.md  # code conventions
 
 Static Analysis guarantees, uses Static Application Security Testing (SAST)
+
+AGENTS.md
+
+# Project rules
+
+Stack: TypeScript, tRPC, Drizzle, pnpm monorepo.
+
+## Read on demand
+- Writing docs, comments, UI copy, commit messages → read `docs/prompts/asd-ste100.md`
+- Writing or reviewing TypeScript → read `docs/prompts/typescript-best-practice.md`
 
