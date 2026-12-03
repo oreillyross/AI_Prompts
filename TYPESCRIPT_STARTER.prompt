@@ -18,3 +18,45 @@ Stack: TypeScript, tRPC, Drizzle, pnpm monorepo.
 - Writing docs, comments, UI copy, commit messages → read `docs/prompts/asd-ste100.md`
 - Writing or reviewing TypeScript → read `docs/prompts/typescript-best-practice.md`
 
+Create the instruction files for this TypeScript project: AGENTS.md (shared by
+any coding agent) and a thin CLAUDE.md (Claude Code only).
+
+First, inspect the repo: package.json, lockfile, tsconfig, lint/format/test
+config, directory layout, any specs or README. Use only facts you can verify.
+If something doesn't exist yet, write "TODO" rather than inventing it. If either
+file already exists, merge into it and show me the diff.
+
+## AGENTS.md
+Keep it under 100 lines, as short imperative bullets. Include:
+
+1. Project: one-paragraph purpose, stack, directory map.
+2. Commands: exact install, dev, typecheck, lint, test (all and single file),
+   build.
+3. Conventions: only those the code or config shows and an agent could get
+   wrong. Don't restate what the linter or compiler already enforces.
+4. Workflow: spec-driven, smallest shippable slice. Run typecheck and relevant
+   tests before calling work done.
+5. Context economy:
+   - Use LSP go-to-definition and find-references for symbols when available;
+     otherwise search first, then read only the relevant parts of files.
+   - For large logs or broad codebase scans, delegate to a subagent if your tool
+     supports it, and return a summary of 10 lines or fewer with file paths.
+   - Prefer an installed CLI (e.g. gh, wrangler) over an MCP server for the
+     same job.
+   - Filter noisy command output, but keep the actual error and failing test
+     details.
+
+## CLAUDE.md
+Contain only this, plus any Claude-specific rule the repo clearly needs:
+
+@AGENTS.md
+
+# Compact instructions
+When compacting, preserve failing test output, edited file paths, API
+contracts, and the current spec and next step.
+
+## Claude Code
+- Use a Haiku subagent for noisy scans and log reading.
+
+Finish by listing every TODO and any assumption you made.
+
